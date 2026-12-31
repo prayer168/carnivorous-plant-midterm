@@ -1,0 +1,6 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>食蟲植物的神奇世界</title><style>body{margin:0;background:#102f29;color:white;text-align:center;font:16px system-ui}img{width:100%;height:calc(100dvh - 72px);object-fit:contain;display:block}button,select{font:inherit;color:#163728;background:#faf5db;border:none;border-radius:10px;padding:10px;margin:6px 2px;max-width:43vw}</style><img id=page onclick="move(1)"><button onclick="move(-1)">◀</button><select id=jump onchange="location.hash=this.value"></select><button onclick="move(1)">▶</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全螢幕</button><script src=data.js></script><script>
+titles.forEach((t,i)=>jump.add(new Option((i+1)+' / 30　'+t,i+1)));let n;
+function draw(){n=Math.min(30,Math.max(1,parseInt(location.hash.slice(1))||1));page.src=String(n).padStart(2,'0')+'.jpg';page.alt=titles[n-1];jump.value=n}
+function move(x){location.hash=Math.min(30,Math.max(1,n+x))}
+onhashchange=draw;draw();onkeydown=e=>{if(e.target===jump)return;if(['ArrowRight','PageDown',' '].includes(e.key))move(1);if(['ArrowLeft','PageUp'].includes(e.key))move(-1);if(e.key==='End')move(30);if(e.key==='Home')move(-30)}
+</script></html>
