@@ -11,3 +11,5 @@
 *.sqlite*
 *.db
 .env*
+
+/offline_v36.zip

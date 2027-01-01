@@ -18,18 +18,27 @@ db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS pupils(id TEXT PRIMARY KEY, alias TEXT UNIQUE NOT NULL, secret BLOB UNIQUE NOT NULL, seen INTEGER);
 CREATE TABLE IF NOT EXISTS events(pupil TEXT REFERENCES pupils(id), eid TEXT, body TEXT NOT NULL, PRIMARY KEY(pupil,eid));`);
 const sql=s=>db.prepare(s);
-const roster=()=>sql('SELECT id,alias,seen FROM pupils ORDER BY alias').all();
+const defaultRoom='00000000-0000-4000-8000-000000000001';
+db.exec("CREATE TABLE IF NOT EXISTS rooms(id TEXT PRIMARY KEY,title TEXT UNIQUE NOT NULL);");
+sql("INSERT OR IGNORE INTO rooms VALUES(?,?)").run(defaultRoom,'五年甲班');
+if(!sql("PRAGMA table_info(pupils)").all().some(c=>c.name==='room')){
+ db.exec("PRAGMA foreign_keys=OFF; BEGIN; CREATE TABLE nextp(id TEXT PRIMARY KEY,alias TEXT NOT NULL,secret BLOB UNIQUE NOT NULL,seen INTEGER,room TEXT REFERENCES rooms(id),UNIQUE(room,alias)); INSERT INTO nextp SELECT *, '"+defaultRoom+"' FROM pupils; DROP TABLE pupils; ALTER TABLE nextp RENAME TO pupils; COMMIT; PRAGMA foreign_keys=ON;");
+}
+const roster=room=>sql('SELECT id,alias,seen FROM pupils WHERE room=? ORDER BY alias').all(room);
 const insert=sql('INSERT INTO events VALUES(?,?,?) ON CONFLICT(pupil,eid) DO NOTHING');
 const records=id=>sql('SELECT body FROM events WHERE pupil=?').all(id).map(x=>JSON.parse(x.body));
 const kinds=['實驗紀錄','模型操作','科學動畫','觀察筆記','完成','學習回饋','探究活動'];
 function valid(e){
  return e&&typeof e.id==='string'&&/^[a-z0-9_-]{1,100}$/i.test(e.id)&&Number.isSafeInteger(e.at)&&e.at>0&&e.at<8640000000000000&&Number.isInteger(e.i)&&e.i>=0&&e.i<64&&Number.isInteger(e.w)&&e.w>0&&e.w<=36&&kinds.includes(e.kind)&&typeof e.text==='string'&&e.text.length<=2000;
 }
-function add(alias,secret){
- const id=randomUUID();sql('INSERT INTO pupils VALUES(?,?,?,NULL)').run(id,alias,digest(secret));return id;
+function add(alias,secret,room=defaultRoom){
+ const id=randomUUID();sql('INSERT INTO pupils VALUES(?,?,?,NULL,?)').run(id,alias,digest(secret),room);return id;
 }
 const demoCode=randomBytes(24).toString('hex');
 if(demo){
+ const other=randomUUID();
+ sql('INSERT INTO rooms VALUES(?,?)').run(other,'五年乙班');
+ for(let j=1;j<=6;j++)add('小組 0'+j,randomUUID(),other);
  for(let n=1;n<=12;n++){
   const id=add('小組 '+String(n).padStart(2,'0'),n===1?demoCode:randomUUID());
   if(n===12)continue;
@@ -88,20 +97,42 @@ async function handle(req,res){
  const token=req.headers.authorization?.match(/^Bearer ([^ ]{1,256})$/)?.[1];
  if(!token)return json(res,401,{});
  const teacher=timingSafeEqual(digest(token),digest(key));
- if(endpoint==='roster'&&teacher)return json(res,200,roster().map(p=>({...p,events:records(p.id)})));
- const student=sql('SELECT id,alias FROM pupils WHERE secret=?').get(digest(token));
+
+ const student=sql('SELECT id,alias,(SELECT title FROM rooms WHERE rooms.id=pupils.room) room FROM pupils WHERE secret=?').get(digest(token));
  if(endpoint==='login'&&student)return json(res,200,student);
- if(!(teacher&&['add','rotate'].includes(endpoint)||student&&endpoint==='sync'))return json(res,403,{});
+ if(!(teacher&&['add','rotate','rooms','roster','new_room','rename_room','batch'].includes(endpoint)||student&&endpoint==='sync'))return json(res,403,{});
  let length=0,parts=[];
  for await(const part of req){length+=part.length;if(length>1500000)return json(res,413,{});parts.push(part)}
  let body;try{body=JSON.parse(Buffer.concat(parts).toString())}catch{return json(res,400,{})}
  if(teacher){
-  const code=randomBytes(20).toString('base64url');
-  if(endpoint==='add'){
-   if(typeof body?.alias!=='string'||!/^[-\p{L}\p{N}_ ]{1,18}$/u.test(body.alias)||!body.alias.trim())return json(res,400,{});
-   try{add(body.alias.trim(),code)}catch{return json(res,409,{})}
-  }else if(!sql('UPDATE pupils SET secret=? WHERE id=?').run(digest(code),body.id).changes)return json(res,404,{});
-  return json(res,200,{code})
+  const room=body.room||defaultRoom;
+  if(endpoint==='rooms')return json(res,200,sql('SELECT id,title,(SELECT count(*) FROM pupils WHERE room=rooms.id) count FROM rooms ORDER BY rowid').all());
+  if(['new_room','rename_room'].includes(endpoint)){
+   const title=body.title?.trim();
+   if(!/^[A-Za-z0-9一-龥 _-]{1,28}$/.test(title||''))return json(res,200,{error:'班名格式錯誤'});
+   try{
+    const id=endpoint==='new_room'?randomUUID():room;
+    if(endpoint==='new_room')sql('INSERT INTO rooms VALUES(?,?)').run(id,title);
+    else sql('UPDATE rooms SET title=? WHERE id=?').run(title,id);
+    return json(res,200,{id})
+   }catch{return json(res,200,{error:'班名重複'})}
+  }
+  if(!sql('SELECT id FROM rooms WHERE id=?').get(room))return json(res,404,{});
+  if(endpoint==='roster')return json(res,200,roster(room).map(p=>({...p,events:records(p.id)})));
+  if(endpoint==='rotate'){
+   const code=randomBytes(20).toString('hex');
+   if(!sql('UPDATE pupils SET secret=? WHERE id=? AND room=?').run(digest(code),body.id,room).changes)return json(res,404,{});
+   return json(res,200,{code})
+  }
+  const aliases=endpoint==='batch'?body.aliases:[body.alias];
+  if(!Array.isArray(aliases)||!aliases.length||aliases.length>100||aliases.some(a=>typeof a!=='string'||!/^[A-Za-z0-9一-龥 _-]{1,18}$/.test(a.trim())))return json(res,200,{error:'代號格式錯誤'});
+  db.exec('BEGIN');
+  try{
+   const issued=aliases.map(alias=>{
+    const code=randomBytes(20).toString('hex');add(alias.trim(),code,room);return {alias,code}
+   });
+   db.exec('COMMIT');return json(res,200,endpoint==='batch'?{issued}:issued[0])
+  }catch{db.exec('ROLLBACK');return json(res,409,{})}
  }
  if(body?.student!==student.id||!Array.isArray(body.events)||body.events.length>100||!body.events.every(valid))return json(res,400,{});
  db.exec('BEGIN IMMEDIATE');

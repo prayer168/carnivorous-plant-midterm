@@ -51,9 +51,9 @@
  $('connectForm').onsubmit=async e=>{
   e.preventDefault();const code=$('studentCode').value.trim();
   try{
-   const {id,alias}=await requestRoom('login',code);
+   const {id,alias,room}=await requestRoom('login',code);
    if(!id||!alias)throw Error();
-   $('studentCode').value='';enter({id,alias,code})
+   $('studentCode').value='';enter({id,alias,room,code})
   }catch{message.textContent='無法連線。請確認網路和老師發的個人連線碼。'}
  };
  $('disconnect').onclick=()=>{if(!pending().length||confirm('還有未同步紀錄。登出後需用相同連線碼登入才能繼續同步。'))leave()};
@@ -62,7 +62,7 @@
  $('who').onclick=()=>active?status.click():localProfile();
  status.onclick=()=>{
   $('connectForm').hidden=!!active;$('signed').hidden=!active;
-  $('member').textContent=active?.alias||'';
+  $('member').textContent=active?[active.room,active.alias].filter(Boolean).join(' · '):'';
   message.textContent=active?'待確認 '+pending().length+' 筆。':'登入後使用獨立的班級紀錄。原本的本機紀錄不會自動上傳。';
   dialog.showModal()
  };

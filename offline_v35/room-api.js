@@ -1,6 +1,6 @@
 // Public endpoint only. No student or teacher credential is bundled.
 const classroomConfig={url:'https://wckehykutjepuwhkdyws.supabase.co',publishable:'sb_publishable_Qnrb2Ejxd2h6dx7NbLxncA__pgVUO0w'};
-const localDemo=location.hostname==='127.0.0.1'&&location.port==='8350';
+const localDemo=location.hostname==='127.0.0.1'&&['8350','8360'].includes(location.port);
 async function requestRoom(action,secret='',body={}){
  const local=localDemo||(!classroomConfig&&location.protocol!=='file:');
  if(!local&&!classroomConfig)throw Error('離線模式，尚未設定班級服務。');

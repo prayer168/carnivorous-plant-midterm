@@ -34,8 +34,14 @@ function show(){
 async function refresh(){
  const r=++revision;
  try{
-  const list=await requestRoom('roster',token);
+  const rooms=await requestRoom('rooms',token);
   if(r!==revision)return;
+  const selected=rooms.find(x=>x.id===roomId)||rooms[0];
+  const list=await requestRoom('roster',token,{room:selected.id});
+  if(r!==revision)return;
+  roomList=rooms;roomId=selected.id;roomName=selected.title;
+  $('rooms').replaceChildren(...rooms.map(x=>new Option(x.title+' · '+x.count+' 人',x.id)));
+  $('rooms').value=roomId;
   roster=list;$('gate').hidden=true;$('dash').hidden=$('logout').hidden=false;
   $('room').textContent=roomName;$('notice').textContent=(preview?'本機示範，使用虛構資料。':'')+'更新時間 '+when(Date.now())+' · 每 30 秒更新';show()
  }catch{
@@ -44,13 +50,13 @@ async function refresh(){
  }
 }
 $('signin').onsubmit=e=>{e.preventDefault();token=$('key').value.trim();$('key').value='';refresh()};
-$('logout').onclick=()=>{revision++;token='';roster=[];location.replace('manage.html#logout') ;location.reload()};
+$('logout').onclick=()=>{revision++;token='';roster=[];location.hash='logout';location.reload()};
 $('refresh').onclick=refresh;
 for(const id of ['kind','weekFilter','state','search'])$(id).oninput=show;
 $('new').onclick=()=>{$('create').hidden=false;$('alias').value='';$('code').textContent='';$('issueTitle').textContent='新增學生';$('issue').showModal()};
 async function issue(action,payload,alias){
  try{
-  const {code}=await requestRoom(action,token,payload);
+  const {code}=await requestRoom(action,token,{...payload,room:roomId});
   $('create').hidden=true;$('issueTitle').textContent=alias+' 的個人連線碼';
   $('code').textContent=code+'　只顯示一次，請私下交給該生。';refresh()
  }catch(e){$('code').textContent=e.message}
@@ -67,4 +73,4 @@ $('rotate').onclick=()=>{
   if(localDemo&&preview&&location.hash!=='#logout'){token=(await requestRoom('sample')).key;await refresh()}
  }catch{$('fault').textContent='目前無法連到班級服務。學生仍可離線操作。'}
 })();
-setInterval(()=>{if(token&&!document.hidden&&!$('dash').hidden)refresh()},30000);
+setInterval(()=>{if(token&&!document.hidden&&!document.querySelector('dialog[open]')&&!$('dash').hidden)refresh()},30000);
