@@ -1,0 +1,13 @@
+
+/offline_v33_*/
+/offline_v33_*.zip
+
+/offline_v34/
+/offline_v34.zip
+
+/.private/
+/.vercel/
+/offline_v35.zip
+*.sqlite*
+*.db
+.env*

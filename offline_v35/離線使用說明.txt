@@ -1,0 +1,6 @@
+V3.5 開啟 index.html。本機模式不會自動上傳。使用班級同步時，請用老師核發的個人連線碼登入。重新開啟需使用相同連線碼。切換版本、裝置或清除瀏覽器前請備份 JSON。在班級模式匯入的正式紀錄也會同步。教師管理需連線。
+第 2、3 集影片與外部延伸連結需網路。
+https://prayer168.github.io/science-portal/
+https://prayer168.github.io/carnivorous-plant-lab/
+https://prayer168.github.io/ai-sim-carnivorous-plant-system/
+https://prayer168.github.io/carnivorous-plants-dashboard/

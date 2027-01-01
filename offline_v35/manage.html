@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教師班級總覽｜南科綠手指</title><link rel="stylesheet" href="theme.css">
+<style>
+body{background:#f1f5ef}header a{color:white;margin-left:auto}main{max-width:1220px;margin:32px auto;padding:0 22px}h1{margin:0;font-size:30px}h2{font-size:20px}p,small{color:#516b60}
+.card,.stats div{padding:20px;background:white;border:1px solid var(--line);border-radius:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stats b{display:block;font-size:30px}
+.panel{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;margin-top:14px}.panel .card{min-width:0}.row{flex-wrap:wrap}
+#list{max-height:620px}#list button{display:grid;grid-template-columns:1fr 1fr 80px;border-bottom:1px solid var(--line);align-items:center}
+#list small{font:14px system-ui;color:#607366}#list span{font-size:14px}progress{width:100%;accent-color:#187654}#detail article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}#detail article p{white-space:pre-line;margin:6px 0}
+#timeline{max-height:500px;overflow:auto}.primary{background:#166044;color:white}input,select{max-width:100%}#weekFilter{width:230px}#gate{max-width:570px;margin:10vh auto}#notice{color:#904a20}#code{overflow-wrap:anywhere;font-size:20px}
+@media(max-width:900px){.panel{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{margin:14px auto;padding:0 12px}#list{max-height:310px}}
+</style><script defer src="weeks.js"></script><script defer src="catalog.js"></script><script defer src="room-api.js"></script><script defer src="manage.js"></script></head>
+<body><header><strong>南科綠手指</strong><span>教師管理</span><a href="index.html" target="_blank" rel="noopener">學生教室 ↗</a><button id="logout" hidden>登出</button></header><main>
+<div id="gate" class="card"><h1>教師登入</h1><p>使用本班專屬教師金鑰，請勿分享給學生。</p><form id="signin" class="row"><input id="key" type="password" required autocomplete="off" aria-label="教師金鑰"><button class="primary">登入</button></form><p id="fault" role="alert"></p></div>
+<section id="dash" hidden><div class="row"><h1 id="room" style="margin-right:auto"></h1><button id="refresh">更新資料</button><button id="new" class="primary">＋ 新增學生</button></div>
+<p id="notice" role="status"></p><div class="row"><select id="weekFilter" aria-label="週次"></select><select id="state" aria-label="完成狀態"><option>全部學生</option><option>已完成</option><option>進行中</option><option>尚無紀錄</option></select><input id="search" placeholder="搜尋學生代號" aria-label="搜尋學生代號"></div>
+<div class="stats" id="stats"></div><div class="panel"><section class="card"><h2>學生進度</h2><p>進度依每週推薦任務的自行完成標記計算。未同步的離線紀錄尚未列入。</p><div id="list"></div></section>
+<section class="card" id="detail"><div class="row"><h2 id="person" style="margin-right:auto"></h2><button id="rotate">重發連線碼</button></div><p id="seen"></p><select id="kind" aria-label="紀錄類型"><option>所有紀錄</option></select><div id="timeline"></div></section></div></section>
+<dialog id="issue"><form method="dialog"><button class="close">關閉</button></form><h2 id="issueTitle">新增學生</h2><form id="create" class="row"><input id="alias" required maxlength="18" placeholder="只用代號，勿填姓名" aria-label="學生代號"><button class="primary">建立連線碼</button></form><p id="code"></p></dialog></main></body></html>
