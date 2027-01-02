@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食蟲植物探究冒險學院｜南科綠手指</title>
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="hub.css"><script defer src="ledger.js"></script><script defer src="campus/weeks.js"></script><script defer src="campus/presentation.js"></script><script defer src="campus/room-api.js"></script><script defer src="hub.js"></script><script defer src="campus/sync.js"></script><script defer src="progress.js"></script>
+<script defer src="home.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="crest" viewBox="0 0 64 64">
+<path d="M32 3 56 15v22Q54 51 32 61 10 51 8 37V15Z" fill="#0b302c" stroke="#ffc55b" stroke-width="2"/>
+<path fill="#c2ea76" stroke="none" d="M31 43Q15 39 16 23q17 3 15 20M34 36Q31 19 48 15q1 17-14 21"/>
+<path d="M24 48h16m-8 4V35l8-10M32 44 22 31" stroke="#faf8ec" stroke-width="2"/>
+</symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2Zm6-2v15m8-12v15"/></symbol>
+<symbol id="guide" viewBox="0 0 24 24"><path d="M12 21c0-5-2-8-8-10Q2 20 12 21Zm0 0Q10 6 21 3q1 13-9 14m0 0 5-7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M6 2h14v20H6a3 3 0 0 1-3-3V5q0-3 3-3Zm14 14H6q-3 0-3 3M9 2v9l3-2 3 2V2"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3c5-4 9 4 16 0l-2 6 2 5c-7 4-11-4-16 0"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7Zm-7 3 4 4"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<div class="scene">
+<div id="lights" aria-hidden="true"></div>
+<header>
+<div class="brand"><svg aria-hidden="true"><use href="#crest"/></svg>南科綠手指</div>
+<nav aria-label="探險工具">
+<button data-view="route"><svg aria-hidden="true"><use href="#map"/></svg>探險地圖</button>
+<button data-view="plants"><svg aria-hidden="true"><use href="#guide"/></svg>探險圖鑑</button>
+<button data-book><svg aria-hidden="true"><use href="#book"/></svg>我的歷程</button>
+<button id="enterHub">學習中心</button></nav>
+</header>
+<main>
+<div class="kicker" lang="en">FIELD ACADEMY <span>✦</span> V4.0.1</div>
+<h1>食蟲植物<br><span>探究冒險學院</span></h1>
+<button class="station" data-view="route"><svg aria-hidden="true"><use href="#flag"/></svg>全 8 站 <i></i> 探險地圖 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<p>跟著黑熊老師，解開食蟲植物的捕獵祕密！</p>
+<div class="entries">
+<a href="#adventure"><svg aria-hidden="true"><use href="#flag"/></svg>冒險闖關<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="#free"><svg aria-hidden="true"><use href="#compass"/></svg>自由探索<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<div class="portal"><a href="campus/index.html?week=7#9">科學動畫</a><a href="campus/index.html?week=8#16">3D 模型</a><a href="campus/index.html#23">36 週教案</a><a href="campus/manage.html">教師管理</a></div></main>
+<div class="bear" hidden><img src="art/bear.svg" alt="黑熊老師"></div>
+<footer>
+<button class="progress" data-book aria-label="查看我的探究歷程">
+<span id="level">查看我的歷程</span><span class="stars" id="stars"></span><span id="stats"></span>
+</button>
+</footer>
+</div>
+<dialog aria-labelledby="heading" id="drawer">
+<div class="bar"><h2 id="heading"></h2><button class="close" aria-label="關閉"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<div id="inside"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,14 @@
+body{margin:0;background:#f4f8f1;color:#173a2d;font-family:system-ui,sans-serif;line-height:1.65}header,main{max-width:1000px;margin:auto;padding:1rem}header{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}a{color:#165e48}h1{line-height:1.25}.panel{background:white;border:1px solid #cfdfce;border-radius:1rem;padding:1.25rem;margin:1rem 0;box-shadow:0 3px 12px #163c2610}label{display:block;font-weight:650;margin:1rem 0}select,textarea,button{font:inherit;max-width:100%;padding:.7rem;border-radius:.5rem;border:1px solid #80998c}select,textarea{display:block;width:100%;box-sizing:border-box;background:white}button{cursor:pointer;background:#176d4c;color:white;border:0;min-height:48px;margin:.3rem .3rem .3rem 0}button:hover,button:focus-visible{background:#104b36}button.secondary{background:#506a5e}.feedback{padding:1rem;background:#edf7ed;border-left:4px solid #318453;min-height:2em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b9cfc0;padding:.5rem;text-align:left}.scroll{overflow-x:auto}.note{font-size:.93rem;color:#465f51}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}@media(max-width:600px){main,header{padding:.8rem}h1{font-size:1.65rem}}
+
+.bench h2{margin:.4em 0}.bench small,.bench output{color:#98440e;font-weight:bold}
+.bench .grid{gap:0 2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bench label{margin:.4rem 0}.bench fieldset{border:0;background:#edf6f1;padding:.25rem .8rem;border-radius:12px}
+.bench fieldset label{display:inline-flex;align-items:center;min-height:44px;padding-right:1rem;cursor:pointer}
+.bench input{accent-color:#126749;width:100%;box-sizing:border-box;min-height:44px;font:inherit}
+.bench input[type=radio]{width:21px;margin-right:.6rem}
+.bench button:disabled{background:#e3ece6;color:#465f51;cursor:default}
+.measure{display:grid;grid-template-columns:11em 1fr 2em;gap:10px;align-items:center;margin:.6rem 0}
+.measure meter{height:36px;width:100%}.soil{height:95px;background:linear-gradient(#cea67d,#714537);position:relative;border-radius:0 0 35px 35px}
+.soil i{position:absolute;width:10px;background:white;border:2px solid #154938;border-radius:0 0 8px 8px}
+@media(max-width:560px){.bench .grid{grid-template-columns:1fr}.measure{grid-template-columns:8em 1fr 1em}}
+@media print{button,.bench fieldset,.bench .grid{display:none}.scroll{overflow:visible}tr{break-inside:avoid}}

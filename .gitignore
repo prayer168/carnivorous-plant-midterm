@@ -13,3 +13,7 @@
 .env*
 
 /offline_v36.zip
+
+/offline_v4_*/
+/offline_v4_*.zip
+/offline_v4_*_SHA256.txt

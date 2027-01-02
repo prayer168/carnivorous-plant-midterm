@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>毛氈苔的黏珠｜南科綠手指</title>
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="hub.css"><script defer src="ledger.js"></script><script defer src="campus/weeks.js"></script><script defer src="campus/presentation.js"></script><script defer src="campus/room-api.js"></script><script defer src="hub.js"></script><script defer src="campus/sync.js"></script><script defer src="progress.js"></script><link rel="stylesheet" href="field.css"><script defer src="data.js"></script><script defer src="model2.js"></script><script defer src="field.js"></script></head>
+<body class="field" data-station="2">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M6 2h14v20H6a3 3 0 0 1-3-3V5q0-3 3-3Zm14 14H6q-3 0-3 3M9 2v9l3-2 3 2V2"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M11 5 4 12l7 7M4 12h17"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><path d="M8 3H3v5m0 8v5h5m8 0h5v-5m0-8V3h-5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M3 4v6h6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+</defs></svg>
+<header><a href="index.html" title="回到學院"><svg><use href="#home"/></svg><span>南科綠手指</span></a><div class="tabs"><a id="adventure" href="?mode=adventure">冒險闖關</a><a id="free" href="?mode=free">自由探索</a></div><a id="mapLink" href="index.html#adventure">地圖</a><button id="theme" title="切換明亮教室或沉浸實驗室" aria-label="切換明暗"><svg><use href="#sun"/></svg></button><button id="enterHub">筆記與同步</button><button id="history"><svg><use href="#book"/></svg>我的歷程</button></header>
+<main>
+<section class="view">
+ <div class="headline"><div><small>濕地研究站　/　02</small><h1>毛氈苔的黏珠</h1><i></i></div><button id="science">模型說明</button></div>
+ <div id="space" tabindex="0" role="group" aria-label="毛氈苔的黏珠互動模型"></div>
+ <div class="tools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="縮小">−</button><button id="restore" aria-label="重設視角"><svg><use href="#focus"/></svg></button><button id="labels" aria-pressed="true">標示</button></div>
+ <div class="modelFoot"><span id="modelState">準備就緒</span><span>教學模擬 · 可點模型操作</span></div>
+ <div class="telemetry"><div><strong id="measure"></strong><span id="readout">待測</span></div>
+ <div class="track"><button id="pause" disabled aria-label="播放或暫停">Ⅱ</button><input type="range" aria-label="動畫進度" id="seek" min="0" max="1000" value="0" disabled><span id="percent">0%</span></div>
+ <div class="scale"><span>起始</span><span>觀察過程</span><span>結果</span></div></div>
+</section>
+<aside>
+ <div class="mission"><strong id="quest">任務 01　觀察反應</strong><button id="stars" aria-label="星章規則"></button></div>
+ <div class="coach"><img alt="黑熊老師" src="art/portrait.svg"><div><small>黑熊老師</small><p id="hint" role="status"></p></div></div>
+ <div class="controls">
+ <div class="setting"><h2 id="factor"></h2><div class="choices" id="conditions"></div></div>
+ <div id="prediction"><h2 id="question"></h2><div class="choices" id="guesses"></div></div>
+ <div id="outcome" hidden><h2 id="result"></h2><p id="finding"></p></div>
+ <section class="chart"><div><strong>觀察紀錄</strong><small>各條件最新結果</small></div><div id="bars"></div></section>
+ <button id="practice" class="primary"></button>
+ <div class="actions"><button id="reset"><svg><use href="#replay"/></svg>重新實驗</button><button id="play" disabled>慢速回放</button></div>
+ </div>
+ <div class="base"><span id="saved">尚無紀錄</span><button id="compare">比較證據 →</button></div>
+</aside>
+</main>
+<dialog id="panel"><button id="dismiss" aria-label="關閉">✕</button><div id="detail"></div></dialog>
+</body></html>

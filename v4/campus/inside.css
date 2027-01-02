@@ -1,0 +1,28 @@
+html body{background:#f3f6f1!important;color:#173f35;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif}
+body>header:not(:has(#mainNav)),body>footer,#root>header,#root>aside,#root>main>.top,body[data-task] main>small,body[data-id] main>small,.eyebrow,main>.head>small,main>.bar,body[data-task] #activity+p{display:none!important}
+#root>main,body>main:not(:has(#overview)){margin:0 auto!important;width:min(100%,1260px)!important;max-width:1260px!important;padding:18px clamp(14px,3vw,38px) 40px!important;box-sizing:border-box}
+body main h1:not(.hero h1),#root main>h1{color:#133f33;font-size:clamp(24px,3vw,32px);line-height:1.3;margin:0 0 8px}
+body .panel,body main article,#root .panel,body .v33-panel{background:#fff;border:1px solid #d8e4dc;border-radius:16px;padding:18px;box-shadow:0 3px 12px #163c2607}
+body main h2{font-size:20px;margin:6px 0 12px}body main h3{color:#265240}body main p{margin:.55em 0}
+body button:not(.pin,.zoom button,.transport button,.switches button,[aria-pressed],.alt,.secondary,.btn):enabled{background:#17604b;color:white;border-radius:10px;border:0;min-height:44px;font:600 16px/1.4 system-ui;padding:10px 14px}
+body input,body meter{accent-color:#17604b}body main :is(select,textarea){border-radius:10px;border-color:#aec6b6;font:inherit}
+body .feedback,body #feedback{background:#fff5d9;color:#564321;border-left:4px solid #e3ab40;padding:12px;border-radius:6px}
+body .scene{background:linear-gradient(#ddecf0,#f0f5db)}
+body[data-id] #prompt+.panel{background:#e4f0df;padding:10px 16px}body[data-id] #prompt+.panel p:last-child{display:none}
+@media(max-width:700px){body .panel{padding:14px}body main article{padding:14px}body #root main{padding:12px!important}body .split,body .layout{grid-template-columns:minmax(0,1fr)}}
+
+body[data-id] #prompt+.panel{margin-bottom:14px}body .head{background:#e5efdd;color:#153f35;border-radius:16px;padding:18px}body .head :is(p,h1){color:#153f35}
+
+html body{background:#f1f4e9!important}html body .head{background:linear-gradient(100deg,#08352ff7,#063d35a8),url(../art/forest.webp) center 42%/cover;color:#e6f3d5;padding:20px 24px}
+html body main .head h1{color:#fffce6}body main article,body .panel,body .v33-panel{background:#fffef7}
+body .feedback,body #feedback{background:#fff1ce}
+body .scene{border-radius:16px}
+
+body #scene{background:linear-gradient(#9decda14 1px,transparent 1px),linear-gradient(90deg,#9decda14 1px,transparent 1px),radial-gradient(ellipse at 50% 48%,#19584e,#082d2c 80%);background-size:32px 32px,32px 32px,cover;border:1px solid #083532}
+body #scene text{fill:#e5ffe8;font-weight:650}
+body #scene svg{filter:drop-shadow(0 4px 4px #03251f4a)}
+body #scene #bug path:last-child{stroke:#ffdf97}
+.modelTip{background:#e1edd4;color:#204630;padding:8px 13px;border-radius:12px;margin:6px 0 12px;font-size:14px}
+body #root .studio{border-radius:20px;overflow:hidden}
+body #root .transport{background:#e6f0da;color:#104638}
+body #root .switches button[aria-pressed=true]{background:#ffcc6e;color:#16392f}
